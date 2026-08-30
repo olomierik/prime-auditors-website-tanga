@@ -17,7 +17,10 @@ import { chromium } from "playwright";
 
 const BASE = process.env.SMOKE_BASE ?? "http://localhost:4173";
 const WIDTHS = [320, 375, 768, 1440];
-const ROUTES = ["/en", "/en/services", "/en/about", "/en/contact", "/zh", "/zh/services"];
+const ROUTES = [
+  "/en", "/en/services", "/en/about", "/en/investors", "/en/join", "/en/contact",
+  "/zh", "/zh/services", "/zh/investors",
+];
 
 const failures = [];
 
@@ -30,19 +33,40 @@ const executablePath =
     .map((d) => `/opt/pw-browsers/${d}/chrome-linux/chrome`)
     .find((p) => fs.existsSync(p));
 
+
+/**
+ * Open a page with third-party requests blocked.
+ *
+ * The site pulls Google Fonts, a Maps iframe and a hit-counter API at runtime,
+ * so "networkidle" never settles in a sandbox without egress — and even with
+ * egress it makes the test depend on someone else's uptime. Blocking anything
+ * off-origin keeps this measuring our own build.
+ */
+async function openPage(browser, url, viewport) {
+  const page = await browser.newPage(viewport ? { viewport } : {});
+  await page.route("**/*", (route) => {
+    const target = new URL(route.request().url());
+    if (target.origin === new URL(BASE).origin) return route.continue();
+    return route.abort();
+  });
+  const res = await page.goto(url, { waitUntil: "domcontentloaded" });
+  // Wait for React to hydrate rather than for the network to go quiet.
+  await page.waitForFunction(() => document.querySelector("h1") !== null, { timeout: 15000 })
+    .catch(() => {});
+  return { page, res };
+}
+
 const browser = await chromium.launch({ executablePath });
 
 try {
   // ── Console / hydration errors on every route ──────────────────────────────
   for (const route of ROUTES) {
-    const page = await browser.newPage();
     const errors = [];
+    const { page, res } = await openPage(browser, `${BASE}${route}`);
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
     page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-
-    const res = await page.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
     if (!res || res.status() >= 400) {
       failures.push(`${route}: HTTP ${res?.status()}`);
     }
@@ -52,7 +76,7 @@ try {
     if (!h1 || !h1.trim()) failures.push(`${route}: no <h1> text after hydration`);
 
     const relevant = errors.filter(
-      (e) => !/favicon|googletagmanager|supabase|Failed to load resource/i.test(e),
+      (e) => !/favicon|googletagmanager|supabase|abacus|fonts\.|maps|Failed to load resource|ERR_FAILED|net::/i.test(e),
     );
     if (relevant.length) {
       failures.push(`${route}: console errors -> ${relevant.slice(0, 2).join(" | ")}`);
@@ -61,10 +85,9 @@ try {
   }
 
   // ── No horizontal scroll at any width ──────────────────────────────────────
-  for (const route of ["/en", "/en/contact", "/zh/services"]) {
+  for (const route of ["/en", "/en/contact", "/en/investors", "/en/join", "/zh/investors"]) {
     for (const width of WIDTHS) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
-      await page.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
+      const { page } = await openPage(browser, `${BASE}${route}`, { width, height: 900 });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
@@ -77,8 +100,7 @@ try {
 
   // ── Language switching keeps you on the same page ──────────────────────────
   {
-    const page = await browser.newPage();
-    await page.goto(`${BASE}/zh/services`, { waitUntil: "networkidle" });
+    const { page } = await openPage(browser, `${BASE}/zh/services`);
     const lang = await page.getAttribute("html", "lang");
     if (!lang?.startsWith("zh")) failures.push(`/zh/services: html lang is "${lang}"`);
     const body = (await page.textContent("body")) ?? "";

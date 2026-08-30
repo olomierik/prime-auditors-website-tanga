@@ -25,6 +25,7 @@ const Header: React.FC = () => {
   const navItems = [
     { href: `/${locale}/`, label: t('nav.home'), match: '/' },
     { href: `/${locale}/services`, label: t('nav.services'), match: '/services' },
+    { href: `/${locale}/investors`, label: t('nav.investors'), match: '/investors' },
     { href: `/${locale}/about`, label: t('nav.about'), match: '/about' },
     { href: `/${locale}/news`, label: t('nav.news'), match: '/news' },
     { href: `/${locale}/contact`, label: t('nav.contact'), match: '/contact' },
@@ -112,7 +113,7 @@ const Header: React.FC = () => {
       </div>
 
       {/* Mobile menu */}
-      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileMenuOpen ? 'max-h-[480px]' : 'max-h-0'}`}>
+      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileMenuOpen ? 'max-h-[560px]' : 'max-h-0'}`}>
         <div className="bg-white border-t border-gray-100 px-4 pb-6 pt-3 space-y-1">
           {navItems.map((item) => (
             <Link

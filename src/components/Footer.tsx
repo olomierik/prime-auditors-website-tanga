@@ -13,9 +13,11 @@ const Footer: React.FC = () => {
   const quickLinks = [
     { to: `/${locale}/`,         label: t('nav.home') },
     { to: `/${locale}/services`, label: t('nav.services') },
+    { to: `/${locale}/investors`, label: t('nav.investors') },
     { to: `/${locale}/about`,    label: t('nav.about') },
     { to: `/${locale}/news`,     label: t('nav.news') },
     { to: `/${locale}/contact`,  label: t('nav.contact') },
+    { to: `/${locale}/join`,     label: t('nav.join') },
   ];
 
   const serviceLinks = [

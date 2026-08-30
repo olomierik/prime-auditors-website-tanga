@@ -48,6 +48,22 @@ export const PAGES: PageDef[] = [
     llmsKey: "seo.about.llms",
   },
   {
+    path: "investors",
+    titleKey: "seo.investors.title",
+    descriptionKey: "seo.investors.description",
+    priority: 0.9,
+    changefreq: "monthly",
+    llmsKey: "seo.investors.llms",
+  },
+  {
+    path: "join",
+    titleKey: "seo.join.title",
+    descriptionKey: "seo.join.description",
+    priority: 0.5,
+    changefreq: "monthly",
+    llmsKey: "seo.join.llms",
+  },
+  {
     path: "news",
     titleKey: "seo.news.title",
     descriptionKey: "seo.news.description",

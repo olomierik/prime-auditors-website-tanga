@@ -4,6 +4,8 @@ import type { RouteRecord } from "vite-react-ssg";
 import Layout from "@/components/Layout";
 import Index from "./pages/Index";
 import Services from "./pages/Services";
+import ForeignInvestors from "./pages/ForeignInvestors";
+import JoinUs from "./pages/JoinUs";
 import AboutUs from "./pages/AboutUs";
 import News from "./pages/News";
 import NewsArticle from "./pages/NewsArticle";
@@ -22,6 +24,8 @@ export const routes: RouteRecord[] = [
       { index: true, element: <Index />, entry: "src/pages/Index.tsx" },
       { path: "services", element: <Services />, entry: "src/pages/Services.tsx" },
       { path: "about", element: <AboutUs />, entry: "src/pages/AboutUs.tsx" },
+      { path: "investors", element: <ForeignInvestors />, entry: "src/pages/ForeignInvestors.tsx" },
+      { path: "join", element: <JoinUs />, entry: "src/pages/JoinUs.tsx" },
       { path: "news", element: <News />, entry: "src/pages/News.tsx" },
       { path: "news/:id", element: <NewsArticle />, entry: "src/pages/NewsArticle.tsx" },
       { path: "contact", element: <Contact />, entry: "src/pages/Contact.tsx" },
