@@ -1,48 +1,76 @@
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import PageHero from "@/components/PageHero";
+import Seo from "@/components/Seo";
+import { baseSchema, breadcrumbSchema } from "@/lib/schema";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 import BookingForm from "@/components/BookingForm";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
-import officeFrontDesk from "@/assets/office-front-desk.jpg.asset.json";
-const WECHAT_QR_URL = "/wechat-qr-code.jpeg";
+import { IMAGES } from "@/config/images";
+import { CONTACT, ADDRESS, WHATSAPP_URL } from "@/config/site";
 
 const Contact = () => {
   const { t } = useTranslation();
+  const { locale } = useParams();
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
 
+  // Each phone number gets its own link. They previously shared a single
+  // <a href="tel:...">, so tapping the 24/7 number dialled the office line.
   const details = [
     {
       Icon: MapPin,
       label: t("contact.address"),
-      lines: ["P.O. Box 5667, Market Street", "Central Ward, Tanga, Tanzania"],
-      href: "https://www.google.com/maps/place/PRIME+AUDITORS/@-5.0712875,39.1006692,16z",
+      lines: [...ADDRESS.displayLines],
+      href: ADDRESS.mapsUrl,
     },
     {
       Icon: Phone,
       label: t("contact.phone"),
-      lines: [
-        "+255 798 509 683 — " + t("contact.officeHours"),
-        "+255 752 401 012 — " + t("contact.available24_7"),
-      ],
-      href: "tel:+255798509683",
+      lines: [`${CONTACT.phonePrimary.display} — ${t("contact.officeHours")}`],
+      href: `tel:${CONTACT.phonePrimary.tel}`,
     },
-    { Icon: Mail, label: t("contact.email"), lines: ["info@primeauditors.co.tz"], href: "mailto:info@primeauditors.co.tz" },
+    {
+      Icon: Phone,
+      label: t("contact.phone"),
+      lines: [`${CONTACT.phoneAlways.display} — ${t("contact.available24_7")}`],
+      href: `tel:${CONTACT.phoneAlways.tel}`,
+    },
+    {
+      Icon: Mail,
+      label: t("contact.email"),
+      lines: [CONTACT.email],
+      href: `mailto:${CONTACT.email}`,
+    },
   ];
 
   return (
     <>
+      <Seo
+        title={t("seo.contact.title")}
+        description={t("seo.contact.description")}
+        path="contact"
+        jsonLd={[
+          baseSchema(loc),
+          breadcrumbSchema(loc, [
+            { name: t("nav.home"), path: "" },
+            { name: t("nav.contact"), path: "contact" },
+          ]),
+        ]}
+      />
       <PageHero
         eyebrow={t("contact.title")}
         title={t("contact.subtitle")}
         description={t("contact.description")}
-        image={officeFrontDesk.url}
+        image={IMAGES.officeReception}
       />
 
       <section className="section-spacing bg-white">
         <div className="max-w-7xl mx-auto container-padding grid lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Contact info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
             className="space-y-8"
@@ -63,7 +91,7 @@ const Contact = () => {
             <div className="space-y-4">
               {details.map(({ Icon, label, lines, href }) => (
                 <a
-                  key={label}
+                  key={href}
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
@@ -92,7 +120,7 @@ const Contact = () => {
                 <div className="flex-shrink-0">
                   <div className="relative w-44 h-44 border-4 border-white rounded-2xl overflow-hidden shadow-lg bg-white">
                     <img
-                      src={WECHAT_QR_URL}
+                      src={IMAGES.wechatQr}
                       alt="WeChat QR code for Prime Auditors"
                       className="w-full h-full object-contain"
                       loading="lazy"
@@ -103,11 +131,11 @@ const Contact = () => {
                 <div className="space-y-4 flex-1">
                   <div>
                     <div className="text-sm font-semibold text-prime-blue font-montserrat">{t("contact.wechatNumber")}</div>
-                    <div className="text-lg font-bold text-prime-blue">+255 752 401 012</div>
+                    <div className="text-lg font-bold text-prime-blue">{CONTACT.phoneAlways.display}</div>
                     <p className="text-xs text-gray-500 font-open-sans mt-1">{t("contact.wechatHint")}</p>
                   </div>
                   <a
-                    href="https://wa.me/255752401012?text=Hello%20Prime%20Auditors%2C%20I%20am%20interested%20in%20your%20services."
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
@@ -142,8 +170,8 @@ const Contact = () => {
 
           {/* Form + map */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
             className="space-y-6"

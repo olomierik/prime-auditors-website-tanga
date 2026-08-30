@@ -1,22 +1,25 @@
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import PageHero from "@/components/PageHero";
+import Seo from "@/components/Seo";
+import { baseSchema, breadcrumbSchema } from "@/lib/schema";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 import { Card, CardContent } from "@/components/ui/card";
 import { Award, Users, Briefcase, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import officeFrontDesk from "@/assets/office-front-desk.jpg.asset.json";
-import officeMeetingRoom from "@/assets/office-meeting-room.jpg.asset.json";
-import officeLounge from "@/assets/office-lounge.jpg.asset.json";
-import officeConsultingRoom from "@/assets/office-consulting-room.jpg.asset.json";
+import { IMAGES, OFFICE_GALLERY } from "@/config/images";
 
 const NBAA_URL = "https://www.nbaa.go.tz/nbaa-firm-list";
 
 const AboutUs = () => {
   const { t } = useTranslation();
+  const { locale } = useParams();
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
 
   const team = [
-    { name: "CPA Mohammed Ally", role: t("about.team1Role"), bio: t("about.team1Bio"), image: "/team-conference-2.jpg", position: "object-top" },
-    { name: "Suzana Godfrey Sawe", role: t("about.team2Role"), bio: t("about.team2Bio"), image: "/team-professional.jpg", position: "object-[50%_15%]" },
-    { name: "Erick Elibariki Olomi", role: t("about.team3Role"), bio: t("about.team3Bio"), image: "/team-conference-1.jpg", position: "object-[center_30%]" },
+    { name: "CPA Mohammed Ally", role: t("about.team1Role"), bio: t("about.team1Bio"), image: IMAGES.teamConference2, position: "object-top" },
+    { name: "Suzana Godfrey Sawe", role: t("about.team2Role"), bio: t("about.team2Bio"), image: IMAGES.teamProfessional, position: "object-[50%_15%]" },
+    { name: "Erick Elibariki Olomi", role: t("about.team3Role"), bio: t("about.team3Bio"), image: IMAGES.teamConference1, position: "object-[center_30%]" },
   ];
 
   const values = [
@@ -25,16 +28,21 @@ const AboutUs = () => {
     { icon: Briefcase, title: t("about.value3Title"), desc: t("about.value3Desc") },
   ];
 
-  const office = [
-    { src: officeFrontDesk.url, alt: "Prime Auditors front desk with client service team in Tanga", span: "sm:col-span-2 sm:row-span-2" },
-    { src: officeConsultingRoom.url, alt: "Private client consulting room at Prime Auditors", span: "" },
-    { src: officeMeetingRoom.url, alt: "Meeting and audit workspace at Prime Auditors", span: "" },
-    { src: officeLounge.url, alt: "Client waiting lounge at the Prime Auditors office", span: "sm:col-span-2" },
-  ];
-
   return (
     <>
-      <PageHero eyebrow={t("about.title")} title={t("about.heroTitle")} description={t("about.heroDesc")} image="/office-reception.jpg" />
+      <Seo
+        title={t("seo.about.title")}
+        description={t("seo.about.description")}
+        path="about"
+        jsonLd={[
+          baseSchema(loc),
+          breadcrumbSchema(loc, [
+            { name: t("nav.home"), path: "" },
+            { name: t("nav.about"), path: "about" },
+          ]),
+        ]}
+      />
+      <PageHero eyebrow={t("about.title")} title={t("about.heroTitle")} description={t("about.heroDesc")} image={IMAGES.officeReception} />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
@@ -52,7 +60,7 @@ const AboutUs = () => {
             </Button>
           </div>
           <div className="relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[420px]">
-            <img src="/nbaa-certificate.jpg" alt="NBAA Certificate of Registration — Prime Auditors Reg. No. PF510" className="w-full h-full object-cover" />
+            <img src={IMAGES.nbaaCertificate} alt="NBAA Certificate of Registration — Prime Auditors Reg. No. PF510" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
@@ -89,9 +97,9 @@ const AboutUs = () => {
             <h2 className="text-3xl lg:text-4xl font-serif font-semibold text-prime-blue">Inside Prime Auditors, Tanga</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[150px] sm:auto-rows-[180px] gap-4">
-            {office.map((o) => (
+            {OFFICE_GALLERY.map((o) => (
               <div key={o.src} className={`group relative overflow-hidden rounded-2xl shadow-md ${o.span}`}>
-                <img src={o.src} alt={o.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={o.src} alt={t(o.altKey)} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-prime-blue/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             ))}

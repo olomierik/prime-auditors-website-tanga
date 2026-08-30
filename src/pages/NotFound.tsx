@@ -1,25 +1,24 @@
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Home, ArrowRight, Phone } from "lucide-react";
-import { useEffect } from "react";
+import Seo from "@/components/Seo";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 
 const NotFound = () => {
   const { t } = useTranslation();
   const { locale } = useParams();
-  const loc = locale ?? "en";
-
-  useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    return () => {
-      document.head.removeChild(meta);
-    };
-  }, []);
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
 
   return (
     <section className="min-h-[80vh] flex items-center justify-center bg-prime-light-grey px-4 py-20">
+      {/* Replaces a hand-rolled document.head injection, which could not run
+          during prerendering and so never reached a crawler. */}
+      <Seo
+        title={t("seo.notFound.title")}
+        description={t("seo.notFound.description")}
+        path="404"
+        noindex
+      />
       <div className="text-center max-w-lg">
         {/* Large 404 */}
         <div className="relative mb-6 select-none">

@@ -7,6 +7,9 @@ import {
 } from "lucide-react";
 import ServicesGrid from "@/components/ServicesGrid";
 import Stats from "@/components/Stats";
+import Seo from "@/components/Seo";
+import { baseSchema } from "@/lib/schema";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 
 // ── Hero ─────────────────────────────────────────────────────────────────────
 const Hero = () => {
@@ -118,8 +121,8 @@ const WhyChooseUs = () => {
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
           {/* Text */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="space-y-8"
@@ -159,8 +162,8 @@ const WhyChooseUs = () => {
 
           {/* Image */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="relative"
@@ -169,7 +172,7 @@ const WhyChooseUs = () => {
               <img src="/office-workspace.jpg" alt="Prime Auditors team at work" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-prime-blue/50 to-transparent" />
             </div>
-            <div className="absolute -bottom-5 -right-5 bg-prime-blue text-white px-6 py-4 rounded-xl shadow-2xl">
+            <div className="absolute bottom-4 right-4 sm:-bottom-5 sm:-right-5 bg-prime-blue text-white px-5 py-3 sm:px-6 sm:py-4 rounded-xl shadow-2xl">
               <div className="text-3xl font-serif font-bold text-prime-gold leading-none">2024</div>
               <div className="text-[10px] text-white/70 font-montserrat tracking-wide mt-1 uppercase">{t("home.practice.founded")}</div>
             </div>
@@ -267,15 +270,27 @@ const ContactCTA = () => {
 };
 
 // ── Page ─────────────────────────────────────────────────────────────────────
-const Index = () => (
-  <>
-    <Hero />
-    <ServicesGrid />
-    <WhyChooseUs />
-    <Stats />
-    <Testimonials />
-    <ContactCTA />
-  </>
-);
+const Index = () => {
+  const { t } = useTranslation();
+  const { locale } = useParams();
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
+
+  return (
+    <>
+      <Seo
+        title={t("seo.home.title")}
+        description={t("seo.home.description")}
+        path=""
+        jsonLd={baseSchema(loc)}
+      />
+      <Hero />
+      <ServicesGrid />
+      <WhyChooseUs />
+      <Stats />
+      <Testimonials />
+      <ContactCTA />
+    </>
+  );
+};
 
 export default Index;
