@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Phone, Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { CONTACT, ADDRESS, ORG } from "@/config/site";
 import VisitorCounter from "@/components/VisitorCounter";
 
 const Footer: React.FC = () => {
@@ -67,7 +68,7 @@ const Footer: React.FC = () => {
 
             {/* Contact badge */}
             <div className="inline-flex items-center gap-2 bg-prime-gold/10 border border-prime-gold/20 rounded-lg px-3 py-2">
-              <span className="text-[10px] text-prime-gold font-montserrat font-semibold uppercase tracking-wider">NBAA Reg. No. PF510</span>
+              <span className="text-[10px] text-prime-gold font-montserrat font-semibold uppercase tracking-wider">{ORG.registrationLabel}</span>
             </div>
           </div>
 
@@ -121,9 +122,9 @@ const Footer: React.FC = () => {
             </h4>
             <div className="space-y-4">
               {[
-                { href: "tel:+255798509683", Icon: Phone, text: "+255 798 509 683 (Office Hours)" },
-                { href: "tel:+255752401012", Icon: Phone, text: "+255 752 401 012 (24/7)" },
-                { href: "mailto:erick.olomi@primeauditors.co.tz", Icon: Mail, text: "erick.olomi@primeauditors.co.tz" },
+                { href: `tel:${CONTACT.phonePrimary.tel}`, Icon: Phone, text: `${CONTACT.phonePrimary.display} (${t("contact.officeHours")})` },
+                { href: `tel:${CONTACT.phoneAlways.tel}`, Icon: Phone, text: `${CONTACT.phoneAlways.display} (${t("contact.available24_7")})` },
+                { href: `mailto:${CONTACT.email}`, Icon: Mail, text: CONTACT.email },
               ].map(({ href, Icon, text }) => (
                 <a key={text} href={href} className="flex items-center gap-3 group">
                   <div className="w-8 h-8 rounded-lg bg-prime-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-prime-gold/20 transition-colors">
@@ -137,8 +138,8 @@ const Footer: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-prime-gold" />
                 </div>
                 <p className="text-sm text-white/40 font-open-sans leading-relaxed">
-                  P.O. Box 5667, Market Street<br />
-                  Central Ward, Tanga, Tanzania
+                  {ADDRESS.displayLines[0]}<br />
+                  {ADDRESS.displayLines[1]}
                 </p>
               </div>
               <div className="flex items-start gap-3">

@@ -4,131 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prime Auditors | Audit & Tax Advisory in Tanzania</title>
-    <meta name="description" content="Licensed Tanzanian CPA firm (NBAA PF510) offering audit, tax advisory, bookkeeping, and investor consulting in Tanga." />
-    <link rel="canonical" href="https://primeauditors.xyz/" />
-    <meta property="og:title" content="Prime Auditors | Audit & Tax Advisory in Tanzania" />
-    <meta property="og:description" content="Licensed Tanzanian CPA firm (NBAA PF510) offering audit, tax advisory, bookkeeping, and investor consulting." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://primeauditors.xyz/" />
-    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Every page-level head tag is set by src/components/Seo.tsx and baked into
+      each prerendered file at build time. Deliberately none here: a static tag
+      would be emitted identically on all pages, and a title element in this
+      template would produce a duplicate one in every generated document.
+    -->
+
     <link rel="preload" as="image" href="/hero-bg.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-    <!-- Google Analytics 4 — replace G-XXXXXXXXXX with your Measurement ID from analytics.google.com -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://primeauditors.xyz/#organization",
-            "name": "Prime Auditors",
-            "url": "https://primeauditors.xyz/",
-            "email": "info@primeauditors.co.tz",
-            "telephone": "+255752401012"
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://primeauditors.xyz/#website",
-            "url": "https://primeauditors.xyz/",
-            "name": "Prime Auditors",
-            "publisher": { "@id": "https://primeauditors.xyz/#organization" }
-          },
-          {
-            "@type": "AccountingService",
-            "name": "Prime Auditors",
-            "image": "https://primeauditors.xyz/prime-auditors-logo.jpg",
-            "url": "https://primeauditors.xyz/",
-            "telephone": "+255752401012",
-            "email": "info@primeauditors.co.tz",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Plot 24, Block KB 3, NHC Building Apt 02, Market Street, Independence Avenue Road",
-              "addressLocality": "Tanga",
-              "addressRegion": "Central Ward",
-              "addressCountry": "TZ"
-            },
-            "openingHoursSpecification": [
-              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" },
-              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "13:30" }
-            ]
-          }
-        ]
-      }
-    </script>
   </head>
-  <body style="background-color:#0f2a4a;margin:0">
-    <div id="root" style="background-color:#ffffff"></div>
+  <body>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      (function () {
-        /* 1. Immediate CSS — hides Lovable badge before JS even runs */
-        var s = document.createElement('style');
-        s.textContent =
-          '[class*="lovable" i],[id*="lovable" i],[data-lovable],' +
-          'a[href*="lovable.app"],a[href*="lovable.dev"],' +
-          'iframe[src*="lovable"],' +
-          'script[src*="lovable"] ~ div {' +
-          '  display:none!important;opacity:0!important;pointer-events:none!important;' +
-          '}';
-        (document.head || document.documentElement).appendChild(s);
-
-        /* 2. DOM removal — text + href sweeps */
-        function purge() {
-          try {
-            /* by text content */
-            document.querySelectorAll('a,button,span,div,p').forEach(function (el) {
-              if ((el.innerText || el.textContent || '').toLowerCase().indexOf('edit with lovable') !== -1) {
-                var t = el;
-                for (var i = 0; i < 10; i++) {
-                  if (!t || t === document.body) break;
-                  var p = window.getComputedStyle(t).position;
-                  if (p === 'fixed' || p === 'absolute') { t.remove(); return; }
-                  t = t.parentElement;
-                }
-                el.style.cssText = 'display:none!important';
-              }
-            });
-            /* by href pointing to lovable */
-            document.querySelectorAll('a[href*="lovable"]').forEach(function (el) {
-              var t = el;
-              for (var i = 0; i < 10; i++) {
-                if (!t || t === document.body) break;
-                var p = window.getComputedStyle(t).position;
-                if (p === 'fixed' || p === 'absolute') { t.remove(); return; }
-                t = t.parentElement;
-              }
-              el.style.cssText = 'display:none!important';
-            });
-            /* by class/id containing "lovable" */
-            document.querySelectorAll('[class*="lovable" i],[id*="lovable" i],[data-lovable]').forEach(function (el) {
-              el.style.cssText = 'display:none!important';
-            });
-          } catch (e) {}
-        }
-
-        /* 3. Run at every lifecycle stage */
-        purge();
-        [0, 100, 300, 600, 1000, 2000, 4000].forEach(function (ms) { setTimeout(purge, ms); });
-        window.addEventListener('load', purge);
-        document.addEventListener('DOMContentLoaded', purge);
-
-        /* 4. Persistent mutation observer */
-        var obs = new MutationObserver(function () { purge(); });
-        function watch() {
-          obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'id', 'href'] });
-        }
-        if (document.body) { watch(); } else { document.addEventListener('DOMContentLoaded', watch); }
-      })();
-    </script>
   </body>
 </html>

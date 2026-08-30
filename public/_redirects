@@ -1,0 +1,23 @@
+# Cloudflare Pages redirects. First match wins, so order matters.
+#
+# Deliberately NO catch-all SPA rewrite (/* /index.html 200). Every real page is
+# prerendered to its own HTML file, and a catch-all would serve the empty shell
+# for typo'd URLs with a 200 status — telling crawlers that every mistyped path
+# is a valid page. Unmatched requests fall through to 404.html instead.
+
+# The site has no content at the bare root; send visitors to the default locale.
+/                     /en                     302
+
+# Legacy unprefixed paths from before locale routing, kept so old inbound links
+# and search results do not dead-end.
+/services             /en/services            301
+/about                /en/about               301
+/news                 /en/news                301
+/contact              /en/contact             301
+
+# Retired Lovable-era URLs that were advertised in the old llms.txt and
+# aeo-ai manifests. They never resolved; point them somewhere useful.
+/about.html           /en/about               301
+/services.html        /en/services            301
+/contact.html         /en/contact             301
+/blog.html            /en/news                301

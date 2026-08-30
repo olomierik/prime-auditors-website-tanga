@@ -4,6 +4,10 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, FileSearch, Handshake, ClipboardCheck, Rocket } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ServicesGrid from "@/components/ServicesGrid";
+import { SERVICES } from "@/config/services";
+import Seo from "@/components/Seo";
+import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 
 const ProcessSection = () => {
   const steps = [
@@ -68,8 +72,25 @@ const ServicesCTA = () => {
 
 const Services = () => {
   const { t } = useTranslation();
+  const { locale } = useParams();
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
+
   return (
     <>
+      <Seo
+        title={t("seo.services.title")}
+        description={t("seo.services.description")}
+        path="services"
+        jsonLd={[
+          serviceSchema(
+            SERVICES.map((s) => ({ name: t(s.titleKey), description: t(s.descKey) })),
+          ),
+          breadcrumbSchema(loc, [
+            { name: t("nav.home"), path: "" },
+            { name: t("nav.services"), path: "services" },
+          ]),
+        ]}
+      />
       <PageHero
         eyebrow={t("services.title")}
         title={t("services.subtitle")}

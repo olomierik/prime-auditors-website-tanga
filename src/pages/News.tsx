@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import PageHero from "@/components/PageHero";
+import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/lib/schema";
+import { isLocale, DEFAULT_LOCALE } from "@/config/locales";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,6 +35,7 @@ const SkeletonCard = () => (
 const News = () => {
   const { t } = useTranslation();
   const { locale } = useParams();
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -48,6 +52,15 @@ const News = () => {
 
   return (
     <>
+      <Seo
+        title={t("seo.news.title")}
+        description={t("seo.news.description")}
+        path="news"
+        jsonLd={breadcrumbSchema(loc, [
+          { name: t("nav.home"), path: "" },
+          { name: t("nav.news"), path: "news" },
+        ])}
+      />
       <PageHero eyebrow={t("news.eyebrow")} title={t("news.title")} description={t("news.description")} />
       <section className="py-16 lg:py-24 bg-prime-light-grey">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
